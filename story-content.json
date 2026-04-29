@@ -1,0 +1,304 @@
+{
+  "main_story_arc": {
+    "title": "Chronicles of Ash",
+    "premise": "The dragon is a corrupted guardian bound to a failing time-seal beneath Ashvale. Each death-loop preserves the hero's memory but weakens the world barrier.",
+    "core_conflict": "Decide whether to slay the dragon, restore the seal, or weaponize loop power.",
+    "theme_axes": [
+      "fate vs agency",
+      "memory vs identity",
+      "mercy vs domination"
+    ]
+  },
+  "acts": [
+    {
+      "id": "act_1",
+      "name": "Fractured Dawn",
+      "goal": "Survive and map threats around Ashvale",
+      "tone": "discovery",
+      "core_reveal": "Loops are real; minor NPC deja vu begins",
+      "encounter_priority": [
+        "reveal_lore",
+        "give_clue"
+      ]
+    },
+    {
+      "id": "act_2",
+      "name": "Ash and Oaths",
+      "goal": "Build alliances and unlock sealed routes",
+      "tone": "political pressure",
+      "core_reveal": "Dragon attacks sync with loop instability",
+      "encounter_priority": [
+        "change_npc_relationship",
+        "unlock_new_route"
+      ]
+    },
+    {
+      "id": "act_3",
+      "name": "The Broken Seal",
+      "goal": "Resolve dragon crisis and end or claim the loop",
+      "tone": "consequence and sacrifice",
+      "core_reveal": "Cult manipulates loop fractures",
+      "encounter_priority": [
+        "prepare_for_dragon",
+        "show_loop_consequence"
+      ]
+    }
+  ],
+  "key_mystery": {
+    "question": "Why does only the hero rewind on death, and why do some NPCs remember fragments?",
+    "truth": "The hero carries the last Chronoseal shard. Death rebinds local time but leaks barrier energy.",
+    "payoff": "Final choice determines whether loop energy restores the realm, empowers tyranny, or erases the hero."
+  },
+  "recurring_npcs": [
+    {
+      "id": "captain_elra",
+      "name": "Captain Elra",
+      "role": "Ashvale defender",
+      "relationship_axis": "trust_vs_suspicion",
+      "loop_behavior": "Begins noticing tactical repeats after loop 3"
+    },
+    {
+      "id": "riven",
+      "name": "Riven",
+      "role": "Scout companion",
+      "relationship_axis": "loyalty_vs_fear",
+      "loop_behavior": "Can anchor route unlocks if trust is high"
+    },
+    {
+      "id": "sister_mael",
+      "name": "Sister Mael",
+      "role": "Temple keeper",
+      "relationship_axis": "faith_vs_pragmatism",
+      "loop_behavior": "Translates loop omens into clue quests"
+    },
+    {
+      "id": "varik",
+      "name": "Varik",
+      "role": "Relic merchant",
+      "relationship_axis": "greed_vs_conscience",
+      "loop_behavior": "Sells false leads until trust improves"
+    },
+    {
+      "id": "pale_witness",
+      "name": "The Pale Witness",
+      "role": "Masked observer",
+      "relationship_axis": "manipulation_vs_alliance",
+      "loop_behavior": "Retains memory across all loops"
+    }
+  ],
+  "loop_clues": [
+    {
+      "id": "clue_marked_ruin",
+      "loop_min": 1,
+      "clue": "Dragon mark appears on ruined mural",
+      "unlocks": [
+        "seal_site_alpha"
+      ]
+    },
+    {
+      "id": "clue_ambush_pattern",
+      "loop_min": 2,
+      "clue": "Elra patrol repeatedly dies at same crossing",
+      "unlocks": [
+        "rescue_patrol_branch"
+      ]
+    },
+    {
+      "id": "clue_chronoseal_records",
+      "loop_min": 3,
+      "clue": "Temple records mention Chronoseal shard host",
+      "unlocks": [
+        "mael_ritual_quest"
+      ]
+    },
+    {
+      "id": "clue_true_name",
+      "loop_min": 4,
+      "clue": "Pale Witness reveals dragon's true name",
+      "unlocks": [
+        "dragon_dialogue_path"
+      ]
+    },
+    {
+      "id": "clue_cult_interference",
+      "loop_min": 5,
+      "clue": "Encounter outcomes are being tampered with by cult agents",
+      "unlocks": [
+        "expose_cult_path",
+        "seize_loop_power_path"
+      ]
+    }
+  ],
+  "major_choices": [
+    {
+      "id": "choice_ashvale_governance",
+      "act": "act_2",
+      "prompt": "Who should lead Ashvale response?",
+      "options": [
+        {
+          "id": "support_elra",
+          "label": "Support Elra's martial law",
+          "effects": {
+            "elra_relationship": 2,
+            "mael_relationship": -1,
+            "encounter_modifier": "more_combat_less_refuge"
+          }
+        },
+        {
+          "id": "support_mael",
+          "label": "Support Mael's sanctuary policy",
+          "effects": {
+            "elra_relationship": -1,
+            "mael_relationship": 2,
+            "encounter_modifier": "more_refuge_less_combat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice_riven_fate",
+      "act": "act_2",
+      "prompt": "What role should Riven take?",
+      "options": [
+        {
+          "id": "train_riven",
+          "label": "Train Riven as field commander",
+          "effects": {
+            "companion_power": 2,
+            "riven_risk": 2
+          }
+        },
+        {
+          "id": "send_riven_away",
+          "label": "Send Riven away for safety",
+          "effects": {
+            "companion_power": -1,
+            "safe_ending_bonus": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice_seal_strategy",
+      "act": "act_3",
+      "prompt": "How will you handle seal energy?",
+      "options": [
+        {
+          "id": "repair_seal",
+          "label": "Repair the seal",
+          "effects": {
+            "ending_flag_restore": true
+          }
+        },
+        {
+          "id": "weaponize_seal",
+          "label": "Weaponize seal energy",
+          "effects": {
+            "ending_flag_dominion": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice_dragon_fate",
+      "act": "act_3",
+      "prompt": "Final confrontation outcome?",
+      "options": [
+        {
+          "id": "spare_dragon",
+          "label": "Reason with and spare dragon",
+          "effects": {
+            "dragon_mercy": true
+          }
+        },
+        {
+          "id": "slay_dragon",
+          "label": "Slay the dragon",
+          "effects": {
+            "dragon_slain": true
+          }
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "ending_warden",
+      "name": "Warden Ending",
+      "conditions": [
+        "ending_flag_restore == true",
+        "dragon_mercy == true",
+        "elra_relationship >= 1",
+        "mael_relationship >= 1"
+      ],
+      "summary": "Seal is restored; dragon returns to guardian duty; loops end."
+    },
+    {
+      "id": "ending_ash_king",
+      "name": "Ash King Ending",
+      "conditions": [
+        "ending_flag_dominion == true",
+        "dragon_slain == true"
+      ],
+      "summary": "Hero claims loop power and rules through fear."
+    },
+    {
+      "id": "ending_cycle_breaker",
+      "name": "Cycle Breaker Ending",
+      "conditions": [
+        "ending_flag_restore == true",
+        "player_self_sacrifice == true"
+      ],
+      "summary": "Hero seals the breach at the cost of being erased from history."
+    },
+    {
+      "id": "ending_fractured_peace",
+      "name": "Fractured Peace Ending",
+      "conditions": [
+        "dragon_mercy == true",
+        "cult_exposed == false"
+      ],
+      "summary": "Temporary peace, but loop fractures persist."
+    },
+    {
+      "id": "ending_catastrophe",
+      "name": "Catastrophe Ending",
+      "conditions": [
+        "final_act_failures >= 2"
+      ],
+      "summary": "Seal collapses and the realm falls."
+    }
+  ],
+  "encounter_purpose_templates": [
+    {
+      "purpose": "reveal_lore",
+      "example": "Ancient mural shows dragon as sentinel, not tyrant",
+      "primary_reward": "codex_lore"
+    },
+    {
+      "purpose": "give_clue",
+      "example": "Bandit map marks hidden seal tunnel",
+      "primary_reward": "clue_token"
+    },
+    {
+      "purpose": "change_npc_relationship",
+      "example": "Rescue or ignore Elra patrol",
+      "primary_reward": "relationship_shift"
+    },
+    {
+      "purpose": "unlock_new_route",
+      "example": "Clear cave-in with skill check",
+      "primary_reward": "route_unlock"
+    },
+    {
+      "purpose": "prepare_for_dragon",
+      "example": "Train anti-flame tactics with veteran",
+      "primary_reward": "dragon_resistance_buff"
+    },
+    {
+      "purpose": "show_loop_consequence",
+      "example": "NPC references prior loop decision",
+      "primary_reward": "branch_override"
+    }
+  ]
+}

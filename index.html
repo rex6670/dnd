@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chronicles of Ash</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header class="top">
+        <h1>Chronicles of Ash</h1>
+        <p>Loopbound RPG (web build)</p>
+      </header>
+
+      <section class="panel hero">
+        <h2>Hero</h2>
+        <h3 id="heroName">-</h3>
+        <p id="heroStats">Create a hero to begin.</p>
+      </section>
+
+      <section class="panel enemy" id="enemyPanel">
+        <h2>Enemy</h2>
+        <h3 id="enemyName">None</h3>
+        <p id="enemyStats">No active encounter.</p>
+      </section>
+
+      <section class="panel scene">
+        <h2 id="sceneTitle">Loading...</h2>
+        <div id="sceneContent"></div>
+      </section>
+
+      <section class="panel actions">
+        <h2>Actions</h2>
+        <div id="actionButtons" class="actions-grid"></div>
+      </section>
+
+      <section class="panel dice">
+        <h2>Dice Result</h2>
+        <p id="diceSummary">No roll yet.</p>
+        <p id="diceBreakdown" class="muted">Choose an action to roll.</p>
+      </section>
+
+      <section class="panel journal">
+        <h2>Story Journal</h2>
+        <p id="journalLore">Lore: none yet.</p>
+        <p id="journalClues">Clues: none yet.</p>
+        <p id="journalRelations">Relationships: unchanged.</p>
+        <p id="journalRoutes">Routes: outer trail, deep wilds.</p>
+        <p id="journalLoop">Loop Notes: no echoes yet.</p>
+      </section>
+
+      <section class="panel log">
+        <h2>Combat Log</h2>
+        <ul id="log"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
